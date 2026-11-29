@@ -29,8 +29,24 @@ Assigned queries: phrase `machine learning`, phrase `data science`,
 - `pip install -r requirements.txt`
 
 On Windows, install a JDK (for example
-[Microsoft OpenJDK](https://learn.microsoft.com/java/openjdk/download)) and
-make sure `java -version` works in CMD before running.
+[Microsoft OpenJDK](https://learn.microsoft.com/java/openjdk/download) or
+[Eclipse Temurin](https://adoptium.net/)) and make sure `java -version`
+works in CMD before running. If several JDKs are installed, point the app
+at Java 17 for the current CMD window:
+
+```bat
+set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+set "PATH=%JAVA_HOME%\bin;%PATH%"
+```
+
+(Adjust the folder name to the installed JDK version.)
+
+No Hadoop, winutils.exe, hadoop.dll, HADOOP_HOME or SPARK_LOCAL_* setup is
+needed, on any operating system: the app reads the dataset files with plain
+Python and pins the Spark driver to localhost, so it also works on PCs whose
+name contains characters Spark rejects (such as an underscore). The
+`winutils.exe not found` / `native-hadoop library` warnings that may appear
+on Windows are harmless and can be ignored.
 
 ## Running (command line)
 
@@ -80,8 +96,9 @@ implementation matches.
 
 ## How it works (summary)
 
-1. **Dataset import** - `SparkContext.wholeTextFiles` reads every `.txt` file
-   in the chosen folder as one record per document.
+1. **Dataset import** - every `.txt` file in the chosen folder is read as
+   one record per document (plain Python file reads, handed to Spark with
+   `parallelize`, so no Hadoop native libraries are required on Windows).
 2. **Positional index** - documents are tokenized (lowercase alphanumeric);
    a Spark RDD maps every token to `(term, doc, position)` with 1-based
    positions, then groups them into `term -> {doc: [positions]}`.

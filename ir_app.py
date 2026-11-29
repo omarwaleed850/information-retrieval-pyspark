@@ -41,6 +41,11 @@ def get_spark():
         .master("local[*]")
         .appName("IR-Positional-Index")
         .config("spark.ui.showConsoleProgress", "false")
+        # Bind the driver to loopback so Spark works on machines whose
+        # hostname it rejects (e.g. Windows PC names with an underscore),
+        # without needing SPARK_LOCAL_HOSTNAME / SPARK_LOCAL_IP env vars.
+        .config("spark.driver.host", "127.0.0.1")
+        .config("spark.driver.bindAddress", "127.0.0.1")
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("ERROR")
@@ -72,13 +77,25 @@ def build_positional_index(spark, folder):
     """
     sc = spark.sparkContext
 
-    # wholeTextFiles: one record per file -> (path, full text)
-    files = sc.wholeTextFiles(os.path.join(folder, "*.txt"))
-    if files.isEmpty():
+    # Read the files in plain Python, then hand them to Spark. Reading via
+    # Hadoop's wholeTextFiles would require the native winutils/hadoop.dll
+    # setup on Windows; this way the project runs with just Java + PySpark.
+    paths = sorted(
+        (os.path.join(folder, name) for name in os.listdir(folder)
+         if name.lower().endswith(".txt")),
+        key=lambda p: natural_key(doc_key(p)),
+    )
+    if not paths:
         raise SystemExit("No .txt documents found in: " + os.path.abspath(folder))
 
+    file_contents = []
+    for path in paths:
+        with open(path, "r", encoding="utf-8", errors="replace") as f:
+            file_contents.append((path, f.read()))
+
     # (doc_id, [tokens])
-    docs = files.map(lambda kv: (doc_key(kv[0]), tokenize(kv[1]))).cache()
+    docs = sc.parallelize(file_contents) \
+             .map(lambda kv: (doc_key(kv[0]), tokenize(kv[1]))).cache()
     doc_ids = sorted(docs.keys().collect(), key=natural_key)
     n_docs = len(doc_ids)
 
