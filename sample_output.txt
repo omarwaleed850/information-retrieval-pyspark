@@ -1,0 +1,303 @@
+Loaded 10 documents from 'dataset': d1, d2, d3, d4, d5, d6, d7, d8, d9, d10
+
+========================================================================
+POSITIONAL INDEX  (term -> document IDs and 1-based positions)
+========================================================================
+analysis             d3: 5
+analytics            d8: 5
+and                  d5: 8
+applications         d10: 7
+artificial           d4: 1; d7: 1
+cloud                d6: 1; d9: 1, 3
+computing            d6: 2; d8: 8; d9: 2
+data                 d2: 4; d3: 1; d5: 6; d6: 4; d8: 1, 4; d9: 6; d10: 9
+explores             d8: 3
+improve              d10: 4
+improves             d2: 3
+intelligence         d4: 2; d7: 2
+learning             d1: 2; d2: 2; d5: 2, 10; d7: 5; d10: 2, 6
+machine              d1: 1; d2: 1; d5: 1, 3, 9; d7: 4; d10: 1, 5
+models               d5: 4; d7: 6; d10: 3
+powers               d4: 3
+processing           d2: 5
+research             d8: 7; d10: 8
+science              d3: 2; d5: 7; d8: 2
+smart                d4: 4
+storage              d6: 5; d9: 4
+support              d3: 4; d5: 5
+supports             d6: 3; d9: 5
+systems              d4: 5; d8: 9; d9: 7; d10: 10
+through              d8: 6
+tools                d3: 3
+uses                 d7: 3
+
+========================================================================
+TERM FREQUENCY (TF) MATRIX - raw counts
+========================================================================
+Term                     d1         d2         d3         d4         d5         d6         d7         d8         d9        d10
+------------------------------------------------------------------------------------------------------------------------------
+analysis                  0          0     1.0000          0          0          0          0          0          0          0
+analytics                 0          0          0          0          0          0          0     1.0000          0          0
+and                       0          0          0          0     1.0000          0          0          0          0          0
+applications              0          0          0          0          0          0          0          0          0     1.0000
+artificial                0          0          0     1.0000          0          0     1.0000          0          0          0
+cloud                     0          0          0          0          0     1.0000          0          0     2.0000          0
+computing                 0          0          0          0          0     1.0000          0     1.0000     1.0000          0
+data                      0     1.0000     1.0000          0     1.0000     1.0000          0     2.0000     1.0000     1.0000
+explores                  0          0          0          0          0          0          0     1.0000          0          0
+improve                   0          0          0          0          0          0          0          0          0     1.0000
+improves                  0     1.0000          0          0          0          0          0          0          0          0
+intelligence              0          0          0     1.0000          0          0     1.0000          0          0          0
+learning             1.0000     1.0000          0          0     2.0000          0     1.0000          0          0     2.0000
+machine              1.0000     1.0000          0          0     3.0000          0     1.0000          0          0     2.0000
+models                    0          0          0          0     1.0000          0     1.0000          0          0     1.0000
+powers                    0          0          0     1.0000          0          0          0          0          0          0
+processing                0     1.0000          0          0          0          0          0          0          0          0
+research                  0          0          0          0          0          0          0     1.0000          0     1.0000
+science                   0          0     1.0000          0     1.0000          0          0     1.0000          0          0
+smart                     0          0          0     1.0000          0          0          0          0          0          0
+storage                   0          0          0          0          0     1.0000          0          0     1.0000          0
+support                   0          0     1.0000          0     1.0000          0          0          0          0          0
+supports                  0          0          0          0          0     1.0000          0          0     1.0000          0
+systems                   0          0          0     1.0000          0          0          0     1.0000     1.0000     1.0000
+through                   0          0          0          0          0          0          0     1.0000          0          0
+tools                     0          0     1.0000          0          0          0          0          0          0          0
+uses                      0          0          0          0          0          0     1.0000          0          0          0
+
+========================================================================
+WEIGHTED TF MATRIX - 1 + log10(TF)
+========================================================================
+Term                     d1         d2         d3         d4         d5         d6         d7         d8         d9        d10
+------------------------------------------------------------------------------------------------------------------------------
+analysis                  0          0     1.0000          0          0          0          0          0          0          0
+analytics                 0          0          0          0          0          0          0     1.0000          0          0
+and                       0          0          0          0     1.0000          0          0          0          0          0
+applications              0          0          0          0          0          0          0          0          0     1.0000
+artificial                0          0          0     1.0000          0          0     1.0000          0          0          0
+cloud                     0          0          0          0          0     1.0000          0          0     1.3010          0
+computing                 0          0          0          0          0     1.0000          0     1.0000     1.0000          0
+data                      0     1.0000     1.0000          0     1.0000     1.0000          0     1.3010     1.0000     1.0000
+explores                  0          0          0          0          0          0          0     1.0000          0          0
+improve                   0          0          0          0          0          0          0          0          0     1.0000
+improves                  0     1.0000          0          0          0          0          0          0          0          0
+intelligence              0          0          0     1.0000          0          0     1.0000          0          0          0
+learning             1.0000     1.0000          0          0     1.3010          0     1.0000          0          0     1.3010
+machine              1.0000     1.0000          0          0     1.4771          0     1.0000          0          0     1.3010
+models                    0          0          0          0     1.0000          0     1.0000          0          0     1.0000
+powers                    0          0          0     1.0000          0          0          0          0          0          0
+processing                0     1.0000          0          0          0          0          0          0          0          0
+research                  0          0          0          0          0          0          0     1.0000          0     1.0000
+science                   0          0     1.0000          0     1.0000          0          0     1.0000          0          0
+smart                     0          0          0     1.0000          0          0          0          0          0          0
+storage                   0          0          0          0          0     1.0000          0          0     1.0000          0
+support                   0          0     1.0000          0     1.0000          0          0          0          0          0
+supports                  0          0          0          0          0     1.0000          0          0     1.0000          0
+systems                   0          0          0     1.0000          0          0          0     1.0000     1.0000     1.0000
+through                   0          0          0          0          0          0          0     1.0000          0          0
+tools                     0          0     1.0000          0          0          0          0          0          0          0
+uses                      0          0          0          0          0          0     1.0000          0          0          0
+
+========================================================================
+DOCUMENT FREQUENCY (DF) AND INVERSE DOCUMENT FREQUENCY (IDF)
+========================================================================
+Term                    DF    IDF = log10(10/DF)
+------------------------------------------------
+analysis                 1                1.0000
+analytics                1                1.0000
+and                      1                1.0000
+applications             1                1.0000
+artificial               2                0.6990
+cloud                    2                0.6990
+computing                3                0.5229
+data                     7                0.1549
+explores                 1                1.0000
+improve                  1                1.0000
+improves                 1                1.0000
+intelligence             2                0.6990
+learning                 5                0.3010
+machine                  5                0.3010
+models                   3                0.5229
+powers                   1                1.0000
+processing               1                1.0000
+research                 2                0.6990
+science                  3                0.5229
+smart                    1                1.0000
+storage                  2                0.6990
+support                  2                0.6990
+supports                 2                0.6990
+systems                  4                0.3979
+through                  1                1.0000
+tools                    1                1.0000
+uses                     1                1.0000
+
+========================================================================
+TF-IDF MATRIX - weighted TF x IDF
+========================================================================
+Term                     d1         d2         d3         d4         d5         d6         d7         d8         d9        d10
+------------------------------------------------------------------------------------------------------------------------------
+analysis                  0          0     1.0000          0          0          0          0          0          0          0
+analytics                 0          0          0          0          0          0          0     1.0000          0          0
+and                       0          0          0          0     1.0000          0          0          0          0          0
+applications              0          0          0          0          0          0          0          0          0     1.0000
+artificial                0          0          0     0.6990          0          0     0.6990          0          0          0
+cloud                     0          0          0          0          0     0.6990          0          0     0.9094          0
+computing                 0          0          0          0          0     0.5229          0     0.5229     0.5229          0
+data                      0     0.1549     0.1549          0     0.1549     0.1549          0     0.2015     0.1549     0.1549
+explores                  0          0          0          0          0          0          0     1.0000          0          0
+improve                   0          0          0          0          0          0          0          0          0     1.0000
+improves                  0     1.0000          0          0          0          0          0          0          0          0
+intelligence              0          0          0     0.6990          0          0     0.6990          0          0          0
+learning             0.3010     0.3010          0          0     0.3916          0     0.3010          0          0     0.3916
+machine              0.3010     0.3010          0          0     0.4447          0     0.3010          0          0     0.3916
+models                    0          0          0          0     0.5229          0     0.5229          0          0     0.5229
+powers                    0          0          0     1.0000          0          0          0          0          0          0
+processing                0     1.0000          0          0          0          0          0          0          0          0
+research                  0          0          0          0          0          0          0     0.6990          0     0.6990
+science                   0          0     0.5229          0     0.5229          0          0     0.5229          0          0
+smart                     0          0          0     1.0000          0          0          0          0          0          0
+storage                   0          0          0          0          0     0.6990          0          0     0.6990          0
+support                   0          0     0.6990          0     0.6990          0          0          0          0          0
+supports                  0          0          0          0          0     0.6990          0          0     0.6990          0
+systems                   0          0          0     0.3979          0          0          0     0.3979     0.3979     0.3979
+through                   0          0          0          0          0          0          0     1.0000          0          0
+tools                     0          0     1.0000          0          0          0          0          0          0          0
+uses                      0          0          0          0          0          0     1.0000          0          0          0
+
+========================================================================
+DOCUMENT VECTOR LENGTHS - sqrt(sum of squared TF-IDF weights)
+========================================================================
+d1            0.4257
+d2            1.4850
+d3            1.6691
+d4            1.7707
+d5            1.5526
+d6            1.3278
+d7            1.5594
+d8            2.0577
+d9            1.5033
+d10           1.8031
+
+========================================================================
+NORMALIZED TF-IDF MATRIX - TF-IDF / document vector length
+========================================================================
+Term                     d1         d2         d3         d4         d5         d6         d7         d8         d9        d10
+------------------------------------------------------------------------------------------------------------------------------
+analysis                  0          0     0.5991          0          0          0          0          0          0          0
+analytics                 0          0          0          0          0          0          0     0.4860          0          0
+and                       0          0          0          0     0.6441          0          0          0          0          0
+applications              0          0          0          0          0          0          0          0          0     0.5546
+artificial                0          0          0     0.3947          0          0     0.4482          0          0          0
+cloud                     0          0          0          0          0     0.5264          0          0     0.6049          0
+computing                 0          0          0          0          0     0.3938          0     0.2541     0.3478          0
+data                      0     0.1043     0.0928          0     0.0998     0.1167          0     0.0979     0.1030     0.0859
+explores                  0          0          0          0          0          0          0     0.4860          0          0
+improve                   0          0          0          0          0          0          0          0          0     0.5546
+improves                  0     0.6734          0          0          0          0          0          0          0          0
+intelligence              0          0          0     0.3947          0          0     0.4482          0          0          0
+learning             0.7071     0.2027          0          0     0.2523          0     0.1930          0          0     0.2172
+machine              0.7071     0.2027          0          0     0.2864          0     0.1930          0          0     0.2172
+models                    0          0          0          0     0.3368          0     0.3353          0          0     0.2900
+powers                    0          0          0     0.5647          0          0          0          0          0          0
+processing                0     0.6734          0          0          0          0          0          0          0          0
+research                  0          0          0          0          0          0          0     0.3397          0     0.3877
+science                   0          0     0.3133          0     0.3368          0          0     0.2541          0          0
+smart                     0          0          0     0.5647          0          0          0          0          0          0
+storage                   0          0          0          0          0     0.5264          0          0     0.4650          0
+support                   0          0     0.4188          0     0.4502          0          0          0          0          0
+supports                  0          0          0          0          0     0.5264          0          0     0.4650          0
+systems                   0          0          0     0.2247          0          0          0     0.1934     0.2647     0.2207
+through                   0          0          0          0          0          0          0     0.4860          0          0
+tools                     0          0     0.5991          0          0          0          0          0          0          0
+uses                      0          0          0          0          0          0     0.6413          0          0          0
+
+########################################################################
+QUERY: machine learning
+########################################################################
+Mode: Phrase query   Query terms: ['machine', 'learning']
+
+Matched documents:
+  d1     start positions: 1            ranges: 1-2
+  d2     start positions: 1            ranges: 1-2
+  d5     start positions: 1, 9         ranges: 1-2, 9-10
+  d7     start positions: 4            ranges: 4-5
+  d10    start positions: 1, 5         ranges: 1-2, 5-6
+
+Query vector length = 0.425721
+Query term         Weighted TF    Query TF-IDF   Normalized weight
+machine                 1.0000          0.3010              0.7071
+learning                1.0000          0.3010              0.7071
+
+Similarity scores:
+  d1    1.0000
+  d2    0.2867
+  d5    0.3809
+  d7    0.2730
+  d10   0.3072
+
+Ranking (highest similarity first): d1 > d5 > d10 > d2 > d7
+
+########################################################################
+QUERY: data science
+########################################################################
+Mode: Phrase query   Query terms: ['data', 'science']
+
+Matched documents:
+  d3     start positions: 1            ranges: 1-2
+  d5     start positions: 6            ranges: 6-7
+  d8     start positions: 1            ranges: 1-2
+
+Query vector length = 0.545341
+Query term         Weighted TF    Query TF-IDF   Normalized weight
+data                    1.0000          0.1549              0.2840
+science                 1.0000          0.5229              0.9588
+
+Similarity scores:
+  d3    0.3267
+  d5    0.3513
+  d8    0.2715
+
+Ranking (highest similarity first): d5 > d3 > d8
+
+########################################################################
+QUERY: machine learning AND data science
+########################################################################
+Mode: Boolean AND   Query terms: ['machine', 'learning', 'data', 'science']
+
+Matched documents:
+  d5     start positions: 1, 9         ranges: 1-2, 9-10
+
+Query vector length = 0.691834
+Query term         Weighted TF    Query TF-IDF   Normalized weight
+machine                 1.0000          0.3010              0.4351
+learning                1.0000          0.3010              0.4351
+data                    1.0000          0.1549              0.2239
+science                 1.0000          0.5229              0.7558
+
+Similarity scores:
+  d5    0.5113
+
+Ranking (highest similarity first): d5
+
+########################################################################
+QUERY: machine learning AND NOT data science
+########################################################################
+Mode: Boolean AND NOT   Query terms: ['machine', 'learning']
+
+Matched documents:
+  d1     start positions: 1            ranges: 1-2
+  d2     start positions: 1            ranges: 1-2
+  d7     start positions: 4            ranges: 4-5
+  d10    start positions: 1, 5         ranges: 1-2, 5-6
+
+Query vector length = 0.425721
+Query term         Weighted TF    Query TF-IDF   Normalized weight
+machine                 1.0000          0.3010              0.7071
+learning                1.0000          0.3010              0.7071
+
+Similarity scores:
+  d1    1.0000
+  d2    0.2867
+  d7    0.2730
+  d10   0.3072
+
+Ranking (highest similarity first): d1 > d10 > d2 > d7
