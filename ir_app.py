@@ -36,6 +36,11 @@ from pyspark.sql import SparkSession
 # --------------------------------------------------------------------------
 
 def get_spark():
+    # Keep the driver and Python workers on this interpreter, including when
+    # running from a Windows virtual environment.
+    os.environ["PYSPARK_PYTHON"] = sys.executable
+    os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
+
     spark = (
         SparkSession.builder
         .master("local[*]")

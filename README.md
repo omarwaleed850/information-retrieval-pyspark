@@ -44,7 +44,9 @@ set "PATH=%JAVA_HOME%\bin;%PATH%"
 No Hadoop, winutils.exe, hadoop.dll, HADOOP_HOME or SPARK_LOCAL_* setup is
 needed, on any operating system: the app reads the dataset files with plain
 Python and pins the Spark driver to localhost, so it also works on PCs whose
-name contains characters Spark rejects (such as an underscore). The
+name contains characters Spark rejects (such as an underscore). It also sets
+`PYSPARK_PYTHON` and `PYSPARK_DRIVER_PYTHON` to the interpreter running the
+app, so Spark workers use the active virtual environment on Windows. The
 `winutils.exe not found` / `native-hadoop library` warnings that may appear
 on Windows are harmless and can be ignored.
 
