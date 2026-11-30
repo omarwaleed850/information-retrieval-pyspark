@@ -14,7 +14,7 @@ Assigned queries: phrase `machine learning`, phrase `data science`,
 | File | Purpose |
 |---|---|
 | `ir_app.py` | Main command-line application (Spark index + statistics + queries) |
-| `gui_app.py` | Tkinter graphical interface (bonus feature) |
+| `gui_app.py` | Graphical interface in the browser (bonus feature) |
 | `verify_reference.py` | Checks every output against the assignment's reference values |
 | `expected_reference.json` | Reference values parsed from the assignment PDF |
 | `dataset/` | The 10 Technology documents (`d1.txt` ... `d10.txt`) |
@@ -83,7 +83,13 @@ Query forms:
 python gui_app.py
 ```
 
-Pick the dataset folder, click **Build index**, type a query, click **Search**.
+This opens the interface in your browser (no extra install, it uses Python's
+built-in web server). Steps: enter the dataset folder, click **Build
+positional index**, then type a query or click one of the example buttons
+(term, phrase, AND, AND NOT) and click **Search**. Tabs show the ranked
+results with highlighted matches, the positional index, the TF / DF / IDF
+tables, TF-IDF and the documents. Stop it with Ctrl+C in CMD. Options:
+`python gui_app.py dataset --port 8765 --no-browser`.
 
 ## Checking correctness
 

@@ -264,22 +264,18 @@ def match_query(pos_index, operand):
     return term_matches(pos_index, tokens[0] if tokens else ""), tokens
 
 
-def run_query(pos_index, stats, doc_ids, query):
+def evaluate_query(pos_index, stats, query):
     """
-    Run one query and print matched documents, query weights, similarity
-    scores and the ranking.
+    Evaluate one query and return the result as a dictionary.
 
     Supported forms:
-        machine learning                         phrase search
         machine                                  term search
+        machine learning                         phrase search
         machine learning AND data science        Boolean AND of two operands
         machine learning AND NOT data science    Boolean AND NOT
     """
-    print("\n" + "#" * 72)
-    print(f"QUERY: {query}")
-    print("#" * 72)
-
     upper = query.upper()
+    phrase_len = None  # words in the matched phrase, for position ranges
     if " AND NOT " in upper:
         cut = upper.index(" AND NOT ")
         left, right = query[:cut], query[cut + len(" AND NOT "):]
@@ -287,6 +283,7 @@ def run_query(pos_index, stats, doc_ids, query):
         right_docs, _ = match_query(pos_index, right)
         matched = {d: p for d, p in left_docs.items() if d not in right_docs}
         mode = "Boolean AND NOT"
+        phrase_len = len(query_tokens)
     elif " AND " in upper:
         cut = upper.index(" AND ")
         left, right = query[:cut], query[cut + len(" AND "):]
@@ -295,29 +292,19 @@ def run_query(pos_index, stats, doc_ids, query):
         matched = {d: left_docs[d] for d in left_docs if d in right_docs}
         query_tokens = left_tokens + right_tokens
         mode = "Boolean AND"
+        phrase_len = len(left_tokens)
     else:
         matched, query_tokens = match_query(pos_index, query)
         mode = "Phrase query" if len(query_tokens) > 1 else "Term search"
+        phrase_len = len(query_tokens)
 
-    print(f"Mode: {mode}   Query terms: {query_tokens}")
-
-    # --- matched documents and positions ---------------------------------
-    print("\nMatched documents:")
+    result = {"query": query, "mode": mode, "query_tokens": query_tokens,
+              "phrase_len": phrase_len, "matched": matched,
+              "query_vector": [], "query_length": 0.0,
+              "scores": {}, "ranking": []}
     if not matched:
-        print("  (none)")
-    for doc in sorted(matched, key=natural_key):
-        starts = matched[doc]
-        if len(query_tokens) > 1 and mode != "Term search":
-            n = len(query_tokens if mode == "Phrase query" else tokenize(query.split(" AND")[0]))
-            ranges = ", ".join(f"{p}-{p + n - 1}" for p in starts)
-            print(f"  {doc:<6} start positions: {', '.join(map(str, starts)):<12} ranges: {ranges}")
-        else:
-            print(f"  {doc:<6} positions: {', '.join(map(str, starts))}")
+        return result
 
-    if not matched:
-        return
-
-    # --- query vector -----------------------------------------------------
     counts = {}
     for t in query_tokens:
         counts[t] = counts.get(t, 0) + 1
@@ -326,23 +313,54 @@ def run_query(pos_index, stats, doc_ids, query):
     q_len = math.sqrt(sum(w * w for w in q_tfidf.values()))
     q_norm = {t: (w / q_len if q_len else 0.0) for t, w in q_tfidf.items()}
 
-    print(f"\nQuery vector length = {q_len:.6f}")
-    print(f"{'Query term':<16}{'Weighted TF':>14}{'Query TF-IDF':>16}{'Normalized weight':>20}")
-    for t in counts:
-        print(f"{t:<16}{fmt(q_weighted[t]):>14}{fmt(q_tfidf[t]):>16}{fmt(q_norm[t]):>20}")
+    # Cosine similarity against the normalized document vectors.
+    scores = {doc: sum(q_norm[t] * stats["normalized"].get((t, doc), 0.0)
+                       for t in counts)
+              for doc in matched}
 
-    # --- cosine similarity against normalized document vectors -----------
-    scores = {}
-    for doc in matched:
-        scores[doc] = sum(q_norm[t] * stats["normalized"].get((t, doc), 0.0)
-                          for t in counts)
+    result["query_length"] = q_len
+    result["query_vector"] = [(t, q_weighted[t], q_tfidf[t], q_norm[t])
+                              for t in counts]
+    result["scores"] = scores
+    result["ranking"] = sorted(scores, key=lambda d: (-scores[d], natural_key(d)))
+    return result
+
+
+def run_query(pos_index, stats, doc_ids, query):
+    """Run one query and print matches, query weights, scores and ranking."""
+    print("\n" + "#" * 72)
+    print(f"QUERY: {query}")
+    print("#" * 72)
+
+    res = evaluate_query(pos_index, stats, query)
+    matched, tokens = res["matched"], res["query_tokens"]
+    print(f"Mode: {res['mode']}   Query terms: {tokens}")
+
+    print("\nMatched documents:")
+    if not matched:
+        print("  (none)")
+    for doc in sorted(matched, key=natural_key):
+        starts = matched[doc]
+        if len(tokens) > 1 and res["mode"] != "Term search":
+            n = res["phrase_len"]
+            ranges = ", ".join(f"{p}-{p + n - 1}" for p in starts)
+            print(f"  {doc:<6} start positions: {', '.join(map(str, starts)):<12} ranges: {ranges}")
+        else:
+            print(f"  {doc:<6} positions: {', '.join(map(str, starts))}")
+
+    if not matched:
+        return
+
+    print(f"\nQuery vector length = {res['query_length']:.6f}")
+    print(f"{'Query term':<16}{'Weighted TF':>14}{'Query TF-IDF':>16}{'Normalized weight':>20}")
+    for t, w, tfidf, norm in res["query_vector"]:
+        print(f"{t:<16}{fmt(w):>14}{fmt(tfidf):>16}{fmt(norm):>20}")
 
     print("\nSimilarity scores:")
     for doc in sorted(matched, key=natural_key):
-        print(f"  {doc:<6}{scores[doc]:.4f}")
+        print(f"  {doc:<6}{res['scores'][doc]:.4f}")
 
-    ranking = sorted(scores, key=lambda d: (-scores[d], natural_key(d)))
-    print("\nRanking (highest similarity first): " + " > ".join(ranking))
+    print("\nRanking (highest similarity first): " + " > ".join(res["ranking"]))
 
 # --------------------------------------------------------------------------
 # Main

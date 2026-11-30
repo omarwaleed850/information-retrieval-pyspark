@@ -19,7 +19,7 @@ layers:
 ```
 +-----------------------------+        +------------------------------+
 |  Interface layer            |        |  ir_app.py  (command line)   |
-|  (user input / results)     |        |  gui_app.py (Tkinter window) |
+|  (user input / results)     |        |  gui_app.py (browser window) |
 +--------------+--------------+        +---------------+--------------+
                |                                         |
                v                                         v
@@ -159,10 +159,12 @@ The project is Python 3 + PySpark, in four files:
     positional index. `run_query()` parses term, phrase, AND and AND NOT
     queries, prints matched documents with positions, the query weights, the
     similarity scores and the ranking.
-- **`gui_app.py`** - Tkinter window (bonus): dataset folder picker, index
-  build button, query entry, scrollable results. It calls the same `ir_app`
-  functions, running Spark work on a background thread so the window stays
-  responsive.
+- **`gui_app.py`** - browser interface (bonus), served locally with the
+  Python standard library: dataset folder, index build button, query entry
+  with term / phrase / AND / AND NOT examples, ranked results with
+  highlighted matches, and tabs for the index, TF / DF / IDF and TF-IDF
+  tables. It calls the same `ir_app` functions (`evaluate_query` returns the
+  structured result that the command line also prints).
 - **`verify_reference.py`** - rebuilds the index and compares every number
   (positional index, all matrices, DF/IDF, vector lengths, query matches,
   scores and rankings) against `expected_reference.json`, the reference
@@ -208,8 +210,8 @@ Query forms: `machine` (term), `machine learning` (phrase),
 python gui_app.py
 ```
 
-Choose the dataset folder, click **Build index**, type a query, click
-**Search**.
+Choose the dataset folder, click **Build positional index**, type a query
+or use an example button, click **Search**. The page opens in the browser.
 
 **Verification:**
 
